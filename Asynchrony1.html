@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Загрузка картинки</title>
+<style>
+  #image {
+    display: none;
+    margin-top: 10px;
+    max-width: 300px;
+  }
+  #message {
+    margin-top: 10px;
+    color: red;
+  }
+</style>
+</head>
+<body>
+
+<button id="loadBtn">Загрузить картинку</button>
+
+<br>
+<img id="image" alt="Картинка">
+<div id="message"></div>
+
+<script>
+const button = document.getElementById("loadBtn");
+const image = document.getElementById("image");
+const message = document.getElementById("message");
+
+button.addEventListener("click", () => {
+  message.textContent = "";
+  image.style.display = "none";
+
+  const img = new Image();
+  img.src = "https://picsum.photos/400";
+
+  img.onload = () => {
+    image.src = img.src;
+    image.style.display = "block";
+  };
+
+  img.onerror = () => {
+    message.textContent = "Ошибка загрузки картинки.";
+  };
+});
+</script>
+
+</body>
+</html>

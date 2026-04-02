@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Callback Hell Example</title>
+</head>
+<body>
+
+<h2>Загрузка изображений</h2>
+<div id="images"></div>
+
+<script>
+function loadImage(url, callback) {
+    try {
+        const img = new Image();
+
+        img.onload = function () {
+            callback(null, img);
+        };
+
+        img.onerror = function () {
+            callback(new Error("Ошибка загрузки: " + url));
+        };
+
+        img.src = url;
+
+    } catch (err) {
+        callback(err);
+    }
+}
+
+const container = document.getElementById("images");
+
+loadImage("https://picsum.photos/200?1", function(err, img1) {
+    if (err) return console.error(err);
+    container.appendChild(img1);
+
+    loadImage("https://picsum.photos/200?2", function(err, img2) {
+        if (err) return console.error(err);
+        container.appendChild(img2);
+
+        loadImage("https://picsum.photos/200?3", function(err, img3) {
+            if (err) return console.error(err);
+            container.appendChild(img3);
+
+            loadImage("https://picsum.photos/200?4", function(err, img4) {
+                if (err) return console.error(err);
+                container.appendChild(img4);
+
+                loadImage("https://picsum.photos/200?5", function(err, img5) {
+                    if (err) return console.error(err);
+                    container.appendChild(img5);
+
+                    loadImage("https://picsum.photos/200?6", function(err, img6) {
+                        if (err) return console.error(err);
+                        container.appendChild(img6);
+
+                        loadImage("https://picsum.photos/200?7", function(err, img7) {
+                            if (err) return console.error(err);
+                            container.appendChild(img7);
+
+                            loadImage("https://picsum.photos/200?8", function(err, img8) {
+                                if (err) return console.error(err);
+                                container.appendChild(img8);
+
+                                loadImage("https://picsum.photos/200?9", function(err, img9) {
+                                    if (err) return console.error(err);
+                                    container.appendChild(img9);
+
+                                    loadImage("https://picsum.photos/200?10", function(err, img10) {
+                                        if (err) return console.error(err);
+                                        container.appendChild(img10);
+
+                                        console.log("Все изображения загружены");
+                                    });
+
+                                });
+                            });
+                        });
+                    });
+                });
+            });
+        });
+    });
+});
+</script>
+
+</body>
+</html>
